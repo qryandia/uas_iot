@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <title>Monitoring</title>
+  </head>
+<body style="background-color: #19365b;">
+
+<nav class="navbar navbar-light" style="background-color: #19365b;">
+    <div class="container">
+        <img src="static/img/polinema.png" width="122" alt="">
+    </div>
+</nav>
+
+<div class="container pt-5 text-light">
+    <div class="chat">
+        <span class="apa"></span> 
+    </div>
+    <div class="row">
+        <div class="col-lg-6 mb-4 text-center text-lg-start">
+            <img src="static/img/hiasan.svg" class="img-fluid" alt="">
+        </div>
+
+        <div class="col-lg-6">
+            <h1 class="pb-4">Data Smart Bedroom</h1>
+
+            <div class="d-flex flex-wrap justify-content-start gap-3 pb-4">
+                <div class="sensor-card">
+                    <h4>❄ Suhu</h4>
+                    <p><span id="suhu">Loading...</span> °C</p>
+                </div>
+                <div class="sensor-card">
+                    <h4>🌡 Kelembapan</h4>
+                    <p><span id="kelembapan">Loading...</span> %</p>
+                </div>
+                <div class="text-light">
+                    <p>Status Kipas: <span id="status_kipas">Loading...</span></p>
+                    <p>Status LED: <span id="status_led">Loading...</span></p>
+                </div>
+            </div>
+
+
+            <p class="fw-bold p2-4" style="font-size: 20px; margin: 0;">
+                <span style="color: #91b1db;">Kontrol </span>Kipas Manual
+            </p>
+            <p class="pb-4">
+                Sistem kipas berjalan otomatis berdasarkan suhu. Namun, Anda tetap bisa mengambil alih dengan kontrol manual didalam sistem ini.
+            </p>
+
+            <button type="button" class="btn btn-primary me-3" onclick="setManual(true)">Nyalakan Kipas</button>
+            <button type="button" class="btn btn-danger" onclick="setManual(false)">Matikan Kipas</button>
+
+        </div>
+    </div>
+</div>
+
+<!-- footer -->
+<div style="padding-top: 120px;">
+<footer class="footer text-light pt-5" style="background-color: #122947;">
+    <div class="container pb-4 pt-4">
+        <div class="row gy-4">
+
+            <div class="col-lg-4 col-md-6">
+                <h5 class="mb-3">Smart Bedroom</h5>
+                <p style="color:#cfe3ff; line-height:1.6;">
+                Kipas berjalan otomatis berdasarkan suhu, namun dapat dikontrol secara manual.
+                </p>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <h5 class="mb-3">Kontak</h5>
+                <p style="margin:0; color:#cfe3ff;">📧 kelompok33e@gmail.com</p>
+                <p style="margin:0; color:#cfe3ff;">📍 Polinema Kampus Kediri</p>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <h5 class="mb-3">Ikuti Kami</h5>
+                <div class="d-flex gap-3">
+                    <a href="https://www.instagram.com/qryandia/" style="color:#cfe3ff; font-size:20px;"><i class="bi bi-instagram"></i></a>
+                    <a href="#" style="color:#cfe3ff; font-size:20px;"><i class="bi bi-twitter"></i></a>
+                    <a href="https://github.com/qryandia" style="color:#cfe3ff; font-size:20px;"><i class="bi bi-github"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="border-secondary">
+
+        <div class="text-center" style="color:#9fb7d8; font-size:14px;">
+        © 2025 Polinema. All rights reserved.
+        </div>
+    </div>
+</footer>
+</div>
+<!-- akhir footer -->
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+<script>
+const firebaseConfig = {
+  databaseURL: "https://pml1-f7063-default-rtdb.firebaseio.com/"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+db.ref("sensor").on("value", (snapshot) => {
+    let data = snapshot.val();
+    document.getElementById("suhu").innerText = data.suhu;
+    document.getElementById("kelembapan").innerText = data.kelembapan;
+    document.getElementById("status_kipas").innerText = data.status_kipas;
+    document.getElementById("status_led").innerText = data.status_led;
+});
+
+function setManual(state) {
+    db.ref("kontrol").update({ manual_kipas: state });
+}
+</script>
+<!-- typed -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.js"></script> <script src="{{ url_for('static', filename='js/typed.js') }}"></script>
+<!-- akhir typed -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
